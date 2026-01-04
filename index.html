@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osmanlı: Cihan Devleti'nin Yükselişi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .screen {
+            min-height: 100vh;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bg-cinematic {
+            background: linear-gradient(135deg, #7f1d1d 0%, #78350f 50%, #a16207 100%);
+        }
+
+        .bg-intro {
+            background: linear-gradient(135deg, #111827 0%, #7f1d1d 50%, #78350f 100%);
+        }
+
+        .bg-game {
+            background: linear-gradient(135deg, #111827 0%, #7f1d1d 50%, #78350f 100%);
+        }
+
+        .bg-decision {
+            background: linear-gradient(135deg, #111827 0%, #581c87 50%, #312e81 100%);
+        }
+
+        .bg-battle {
+            background: linear-gradient(135deg, #7f1d1d 0%, #7c2d12 50%, #a16207 100%);
+        }
+
+        .bg-victory {
+            background: linear-gradient(135deg, #78350f 0%, #92400e 50%, #7f1d1d 100%);
+        }
+
+        .bg-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.2;
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,.05) 35px, rgba(255,255,255,.05) 70px);
+        }
+
+        .container {
+            max-width: 80rem;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card {
+            background: rgba(120, 53, 15, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 4px solid rgba(250, 204, 21, 0.5);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-purple {
+            background: rgba(88, 28, 135, 0.6);
+            border-color: rgba(168, 85, 247, 0.5);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1.5rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #ca8a04, #d97706);
+            color: white;
+            border: 2px solid #fbbf24;
+            text-align: center;
+        }
+
+        .btn-choice {
+            background: linear-gradient(to right, rgba(180, 83, 9, 0.6), rgba(153, 27, 27, 0.6));
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(250, 204, 21, 0.4);
+            color: #fef3c7;
+        }
+
+        .btn-choice:hover {
+            background: linear-gradient(to right, #d97706, #dc2626);
+            border-color: #fbbf24;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .animate-bounce {
+            animation: bounce 1s infinite;
+        }
+
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(-25%); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); }
+            50% { transform: translateY(0); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-50px) rotate(180deg); }
+        }
+
+        @keyframes floatVictory {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            50% { transform: translateY(-100px) rotate(360deg); opacity: 0.5; }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid-5 {
+            grid-template-columns: repeat(5, 1fr);
+        }
+
+        .resource-card {
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid;
+            backdrop-filter: blur(5px);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 2rem;
+            background: #1f2937;
+            border-radius: 9999px;
+            overflow: hidden;
+            border: 2px solid rgba(250, 204, 21, 0.5);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #dc2626, #f97316, #eab308);
+            transition: width 0.3s ease-out;
+            border-radius: 9999px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-shine {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+            animation: pulse 2s infinite;
+        }
+
+        .decision-tag {
+            display: inline-block;
+            background: rgba(202, 138, 4, 0.2);
+            color: #fef08a;
+            padding: 0.5rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            border: 1px solid rgba(202, 138, 4, 0.4);
+            margin: 0.25rem;
+        }
+
+        .achievement {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        h1 { font-size: 3rem; margin-bottom: 1rem; }
+        h2 { font-size: 2rem; margin-bottom: 1rem; }
+        h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        p { margin-bottom: 1rem; line-height: 1.75; }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-5 {
+                grid-template-columns: 1fr;
+            }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        const gameState = {
+            screen: 'cinematic',
+            phase: 0,
+            resources: {
+                army: 80000,
+                navy: 120,
+                cannons: 0,
+                morale: 100,
+                gold: 1000
+            },
+            decisions: [],
+            battleProgress: 0,
+            showDecisionEffect: false,
+            lastDecision: null
+        };
+
+        const phases_data = [
+            {
+                title: "FAZ 1: TOP DÖKÜMÜ",
+                description: "İstanbul surları çok kalın. Hangi top ustasıyla çalışacaksın?",
+                choices: [
+                    {
+                        text: "🔧 Urban'ı tut (Macar mühendis - Şehrin en büyük topunu yapabilir)",
+                        effects: { cannons: 70, gold: -500, morale: 10 },
+                        key: "Urban",
+                        result: "Urban dev toplar döktü! 8 metre uzunluğunda, 700 kg gülle atan muazzam silahlar. Ordu moralini yükseltti, surlar artık tehdit değil! ⚡"
+                    },
+                    {
+                        text: "⚒️ Osmanlı ustalarıyla çalış (Daha ucuz ama orta kalite toplar)",
+                        effects: { cannons: 50, gold: -200, morale: 5 },
+                        key: "Osmanlı",
+                        result: "Osmanlı ustaları sadık ve yetenekli! Yeterli sayıda orta boy top ürettiler. Hazineden az altın gitti, askerler memnun. Dengeli bir tercih! ✅"
+                    },
+                    {
+                        text: "💰 Her ikisiyle de çalış (Çok güçlü ama pahalı)",
+                        effects: { cannons: 90, gold: -800, morale: 15 },
+                        key: "İkisi",
+                        result: "Hem Urban hem Osmanlı ustaları! Dökümhaneler gece gündüz çalışıyor. Tarihin en büyük top gücü! Hazine azaldı ama ordunun gücü katlandı! 🔥"
+                    }
+                ]
+            },
+            {
+                title: "FAZ 2: HALİÇ STRATEJİSİ",
+                description: "Bizanslılar Haliç'i zincirle kapattı. Gemiler geçemiyor!",
+                choices: [
+                    {
+                        text: "🚢 Karadan Gemi Geçirme (Tarihî ve cesur hamle!)",
+                        effects: { navy: 80, morale: 20, gold: -300 },
+                        key: "Karadan Gemi",
+                        result: "İnanılmaz strateji! 70 gemi ahşap kızaklarla karadan Haliç'e indirildi. Bizanslılar şok! İstanbul'u her yönden kuşattın. Tarihe geçecek taktik! 🚢"
+                    },
+                    {
+                        text: "⚓ Zinciri kırmayı dene (Riskli ama hızlı)",
+                        effects: { navy: 30, morale: -10, gold: -100 },
+                        key: "Zincir Kır",
+                        result: "Zincir çok sağlammış! Dev halkalar kırılamadı. Bazı gemiler hasar gördü, askerler yaralandı. Orduda endişe yayıldı. Risk tutmadı. ⚠️"
+                    },
+                    {
+                        text: "🎯 Haliç kıyılarına top yerleştir (Güvenli strateji)",
+                        effects: { cannons: 20, morale: 5, gold: -200 },
+                        key: "Top Yerleştir",
+                        result: "Haliç kıyısına stratejik toplar yerleştirildi. Bizans gemileri rahatça hareket edemiyor. Klasik ama etkili kuşatma taktiği! 🎯"
+                    }
+                ]
+            },
+            {
+                title: "FAZ 3: DİPLOMASİ",
+                description: "Cenevizliler ve Venedikliler Bizans'a yardım edebilir. Ne yapmalı?",
+                choices: [
+                    {
+                        text: "🤝 Cenevizlilerle anlaşma yap (Tarafsız kalsınlar)",
+                        effects: { morale: 10, gold: -200 },
+                        key: "Diplomasi",
+                        result: "Cenevizlilerle anlaştın! Ticaret güvencesi verdин, özerklik vaat ettin. Tarafsız kaldılar ve lojistik yardım bile ettiler. Akıllı diplomasi! 🤝"
+                    },
+                    {
+                        text: "⚔️ Hepsini düşman say ve saldır!",
+                        effects: { army: -5000, morale: -15 },
+                        key: "Savaş",
+                        result: "'Ya bizimlesiniz ya düşman!' ultimatomu geri tepti! Ceneviz ve Venedik Bizans'a gizlice yardım etti. Çatışmalarda kayıp verdik, moral düştü. ⚔️"
+                    },
+                    {
+                        text: "🎁 İki tarafa da altın gönder (Pahalı ama etkili)",
+                        effects: { morale: 15, gold: -400 },
+                        key: "Altın",
+                        result: "Hem Ceneviz hem Venedik'e cömertçe altın gönderdin! Her iki taraf tarafsız kaldı, hatta gizlice bilgi sızdırdılar. Pahalı ama çok etkili! 💰"
+                    }
+                ]
+            },
+            {
+                title: "FAZ 4: GENEL SALDIRI",
+                description: "53 gün kuşatma sürdü. Şimdi son saldırı zamanı!",
+                choices: [
+                    {
+                        text: "🌙 Gece baskını (Sürpriz ama riskli)",
+                        effects: { morale: 10 },
+                        key: "Gece",
+                        result: "53 günlük kuşatma sonrası gece baskını! Karanlıktan yararlanan askerler Bizans'ı şaşırttı. Koordinasyon zordu ama sürpriz başarılı! 🌙"
+                    },
+                    {
+                        text: "☀️ Gün doğumunda genel saldırı (Klasik ama güçlü)",
+                        effects: { morale: 15 },
+                        key: "Gündoğumu",
+                        result: "Güneş doğarken genel saldırı! Binlerce asker aynı anda surlara hücum etti. Sabahın ışığında cesaretli ve koordineli savaş. Klasik ama güçlü! ☀️"
+                    },
+                    {
+                        text: "🎺 Mehter takımı ile moral saldırısı sonrası hücum",
+                        effects: { morale: 25 },
+                        key: "Mehter",
+                        result: "Mehter takımı çaldı! Davullar gümbürdedi, zurna ve borazan yankılandı. Düşmanın kalbine korku, askerlere zafer ateşi! Muhteşem psikolojik harp! 🎺"
+                    }
+                ]
+            }
+        ];
+
+        function render() {
+            const app = document.getElementById('app');
+            
+            if (gameState.screen === 'cinematic') {
+                app.innerHTML = `
+                    <div class="screen bg-cinematic">
+                        <div class="bg-pattern"></div>
+                        <div class="container" style="display: flex; align-items: center; justify-content: center; min-height: 100vh;">
+                            <div class="text-center animate-fade-in">
+                                <div style="font-size: 8rem; margin-bottom: 2rem;" class="animate-bounce">👑</div>
+                                <h1 style="font-size: 4rem; color: #fef08a; text-shadow: 0 10px 15px rgba(0,0,0,0.3);" class="animate-pulse">OSMANLI</h1>
+                                <h2 style="font-size: 2.5rem; color: #fde68a; margin-bottom: 2rem;">Cihan Devleti'nin Yükselişi</h2>
+                                <div style="display: flex; align-items: center; justify-content: center; gap: 1rem; color: #fef3c7; font-size: 1.25rem;">
+                                    <span>⚔️</span>
+                                    <span>İstanbul'un Fethi - 1453</span>
+                                    <span>⚔️</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                setTimeout(() => {
+                    gameState.screen = 'intro';
+                    render();
+                }, 4000);
+            }
+            
+            else if (gameState.screen === 'intro') {
+                app.innerHTML = `
+                    <div class="screen bg-intro">
+                        <div class="bg-pattern"></div>
+                        <div class="container">
+                            <div class="card">
+                                <div class="text-center">
+                                    <div style="font-size: 4rem; margin-bottom: 1.5rem;">👑</div>
+                                    <h1 style="color: #fcd34d; font-size: 3rem; margin-bottom: 1.5rem;">Fatih Sultan Mehmed</h1>
+                                </div>
+                                
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 0.5rem; padding: 1.5rem; margin-bottom: 1.5rem; border: 1px solid rgba(202, 138, 4, 0.3);">
+                                    <p style="font-size: 1.25rem; color: #fef3c7;">
+                                        <span style="font-size: 1.5rem; color: #fcd34d; font-weight: bold;">1453 yılı...</span><br/><br/>
+                                        
+                                        21 yaşındasın ve Osmanlı tahtında oturuyorsun. Önünde tarihin en önemli kararlarından biri var: 
+                                        <span style="color: #fcd34d; font-weight: bold;"> Konstantinopolis'i fethetmek.</span><br/><br/>
+                                        
+                                        Bu şehir 1000 yıldır Bizans İmparatorluğu'nun başkenti. Düşman, surlar ve Haliç ile korunuyor. 
+                                        Ama sen bir <span style="color: #f87171; font-weight: bold;">CİHAN DEVLETİ</span> kurmak istiyorsun!<br/><br/>
+                                        
+                                        <span style="color: #fcd34d; font-size: 1.25rem; font-weight: bold;">⚔️ Kararların, ordunun ve stratejin İstanbul'un kaderini belirleyecek!</span>
+                                    </p>
+                                </div>
+
+                                <div class="grid grid-2" style="margin-bottom: 1.5rem; gap: 1rem;">
+                                    <div style="background: linear-gradient(135deg, rgba(153, 27, 27, 0.4), rgba(127, 29, 29, 0.4)); padding: 1rem; border-radius: 0.5rem; border: 1px solid rgba(239, 68, 68, 0.3);">
+                                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">👥</div>
+                                        <div style="font-size: 0.875rem; color: #fecaca;">Ordu Gücü</div>
+                                        <div style="font-size: 1.5rem; font-weight: bold; color: #fef2f2;">80,000 Asker</div>
+                                    </div>
+                                    <div style="background: linear-gradient(135deg, rgba(30, 64, 175, 0.4), rgba(29, 78, 216, 0.4)); padding: 1rem; border-radius: 0.5rem; border: 1px solid rgba(96, 165, 250, 0.3);">
+                                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">⚓</div>
+                                        <div style="font-size: 0.875rem; color: #bfdbfe;">Donanma</div>
+                                        <div style="font-size: 1.5rem; font-weight: bold; color: #eff6ff;">120 Gemi</div>
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-primary" onclick="startGame()" style="font-size: 1.5rem; padding: 1.5rem;">
+                                    🏰 FETİH BAŞLASIN! 🗡️
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            else if (gameState.screen === 'game') {
+                if (gameState.phase >= phases_data.length) {
+                    gameState.screen = 'battle';
+                    startBattle();
+                    render();
+                    return;
+                }
+
+                if (gameState.showDecisionEffect && gameState.lastDecision) {
+                    const choiceData = phases_data.flatMap(p => p.choices).find(c => c.key === gameState.lastDecision.choice);
+                    app.innerHTML = `
+                        <div class="screen bg-decision">
+                            <div class="container" style="display: flex; align-items: center; justify-content: center; min-height: 100vh;">
+                                <div class="card card-purple animate-fade-in" style="max-width: 60rem;">
+                                    <div class="text-center" style="margin-bottom: 2rem;">
+                                        <div style="display: inline-block; background: rgba(168, 85, 247, 0.3); border-radius: 9999px; padding: 1.5rem; margin-bottom: 1rem;" class="animate-bounce">
+                                            <div style="font-size: 4rem;">⭐</div>
+                                        </div>
+                                        <h2 style="font-size: 2.5rem; color: #d8b4fe; margin-bottom: 1rem;">📜 Kararın Sonucu</h2>
+                                    </div>
+
+                                    <div style="background: rgba(0,0,0,0.4); border-radius: 0.5rem; padding: 2rem; margin-bottom: 1.5rem; border: 2px solid rgba(168, 85, 247, 0.4);">
+                                        <div style="margin-bottom: 1.5rem;">
+                                            <h3 style="font-size: 1.5rem; font-weight: bold; color: #fcd34d; margin-bottom: 0.75rem;">Aldığın Karar:</h3>
+                                            <p style="font-size: 1.25rem; color: #e9d5ff; line-height: 1.75;">
+                                                ${choiceData ? choiceData.text : ''}
+                                            </p>
+                                        </div>
+
+                                        <div style="border-top: 2px solid rgba(168, 85, 247, 0.3); padding-top: 1.5rem;">
+                                            <h3 style="font-size: 1.5rem; font-weight: bold; color: #fcd34d; margin-bottom: 1rem;">Ne Oldu:</h3>
+                                            <p style="font-size: 1.125rem; color: #f3e8ff; line-height: 1.75; background: rgba(88, 28, 135, 0.3); border-radius: 0.5rem; padding: 1rem; border: 1px solid rgba(168, 85, 247, 0.3);">
+                                                ${choiceData ? choiceData.result : ''}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div style="background: linear-gradient(to right, rgba(107, 33, 168, 0.4), rgba(79, 70, 229, 0.4)); border-radius: 0.5rem; padding: 1.5rem; border: 2px solid rgba(168, 85, 247, 0.4);">
+                                        <h3 style="font-size: 1.25rem; font-weight: bold; color: #d8b4fe; margin-bottom: 1rem; text-align: center;">⚡ Değişiklikler:</h3>
+                                        <div class="grid grid-2" style="gap: 1rem;">
+                                            ${gameState.lastDecision.effects.army ? `
+                                                <div style="background: ${gameState.lastDecision.effects.army > 0 ? 'rgba(20, 83, 45, 0.4)' : 'rgba(127, 29, 29, 0.4)'}; border: 2px solid ${gameState.lastDecision.effects.army > 0 ? 'rgba(34, 197, 94, 0.5)' : 'rgba(239, 68, 68, 0.5)'}; border-radius: 0.5rem; padding: 1rem; text-align: center;">
+                                                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">👥</div>
+                                                    <div style="font-size: 0.875rem; color: #d1d5db;">Ordu</div>
+                                                    <div style="font-size: 1.5rem; font-weight: bold; color: ${gameState.lastDecision.effects.army > 0 ? '#86efac' : '#fca5a5'};">
+                                                        ${gameState.lastDecision.effects.army > 0 ? '+' : ''}${gameState.lastDecision.effects.army}
+                                                    </div>
+                                                </div>
+                                            ` : ''}
+                                            ${gameState.lastDecision.effects.navy ? `
+                                                <div style="background: rgba(30, 58, 138, 0.4); border: 2px solid rgba(96, 165, 250, 0.5); border-radius: 0.5rem; padding: 1rem; text-align: center;">
+                                                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">⚓</div>
+                                                    <div style="font-size: 0.875rem; color: #d1d5db;">Donanma</div>
+                                                    <div style="font-size: 1.5rem; font-weight: bold; color: #93c5fd;">
+                                                        +${gameState.lastDecision.effects.navy}
+                                                    </div>
+                                                </div>
+                                            ` : ''}
+                                            ${gameState.lastDecision.effects.cannons ? `
+                                                <div style="background: rgba(124, 45, 18, 0.4); border: 2px solid rgba(251, 146, 60, 0.5); border-radius: 0.5rem; padding: 1rem; text-align: center;">
+                                                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔥</div>
+                                                    <div style="font-size: 0.875rem; color: #d1d5db;">Toplar</div>
+                                                    <div style="font-size: 1.5rem; font-weight: bold; color: #fdba74;">
+                                                        +${gameState.lastDecision.effects.cannons}
+                                                    </div>
+                                                </div>
+                                            ` : ''}
+                                            ${gameState.lastDecision.effects.morale ? `
+                                                <div style="background: ${gameState.lastDecision.effects.morale > 0 ? 'rgba(20, 83, 45, 0.4)' : 'rgba(127, 29, 29, 0.4)'}; border: 2px solid ${gameState.lastDecision.effects.morale > 0 ? 'rgba(34, 197, 94, 0.5)' : 'rgba(239, 68, 68, 0.5)'}; border-radius: 0.5rem; padding: 1rem; text-align: center;">
+                                                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🛡️</div>
+                                                    <div style="font-size: 0.875rem; color: #d1d5db;">Moral</div>
+                                                    <div style="font-size: 1.5rem; font-weight: bold; color: ${gameState.lastDecision.effects.morale > 0 ? '#86efac' : '#fca5a5'};">
+                                                        ${gameState.lastDecision.effects.morale > 0 ? '+' : ''}${gameState.lastDecision.effects.morale}%
+                                                    </div>
+                                                </div>
+                                            ` : ''}
+                                            ${gameState.lastDecision.effects.gold ? `
+                                                <div style="background: ${gameState.lastDecision.effects.gold > 0 ? 'rgba(133, 77, 14, 0.4)' : 'rgba(55, 65, 81, 0.4)'}; border: 2px solid ${gameState.lastDecision.effects.gold > 0 ? 'rgba(234, 179, 8, 0.5)' : 'rgba(156, 163, 175, 0.5)'}; border-radius: 0.5rem; padding: 1rem; text-align: center;">
+                                                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">⭐</div>
+                                                    <div style="font-size: 0.875rem; color: #d1d5db;">Altın</div>
+                                                    <div style="font-size: 1.5rem; font-weight: bold; color: ${gameState.lastDecision.effects.gold > 0 ? '#fde047' : '#d1d5db'};">
+                                                        ${gameState.lastDecision.effects.gold > 0 ? '+' : ''}${gameState.lastDecision.effects.gold}
+                                                    </div>
+                                                </div>
+                                            ` : ''}
+                                        </div>
+                                    </div>
+
+                                    <div style="margin-top: 1.5rem; text-align: center;">
+                                        <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(168, 85, 247, 0.2); border-radius: 9999px; padding: 0.75rem 1.5rem; border: 1px solid rgba(168, 85, 247, 0.4);">
+                                            <div style="animation: spin 1s linear infinite;">⏳</div>
+                                            <span style="color: #e9d5ff;">Sonraki faza geçiliyor...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const currentPhase = phases_data[gameState.phase];
+                app.innerHTML = `
+                    <div class="screen bg-game">
+                        <div class="bg-pattern"></div>
+                        <div class="container">
+                            <div style="background: linear-gradient(to right, rgba(202, 138, 4, 0.3), rgba(217, 119, 6, 0.3)); backdrop-filter: blur(10px); border-radius: 1rem; padding: 1rem; margin-bottom: 1.5rem; border: 2px solid rgba(202, 138, 4, 0.5);">
+                                <div style="display: flex; align-items: center; justify-content: space-between;">
+                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                        <span style="font-size: 2rem;">👑</span>
+                                        <h2 style="font-size: 1.5rem; font-weight: bold; color: #fcd34d; margin: 0;">Fatih Sultan Mehmed</h2>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <div style="font-size: 0.875rem; color: #fde68a;">Faz ${gameState.phase + 1}/10</div>
+                                        <div style="font-size: 0.75rem; color: #fcd34d;">İstanbul Kuşatması - 1453</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-5" style="margin-bottom: 1.5rem; gap: 0.75rem;">
+                                <div class="resource-card" style="background: linear-gradient(135deg, rgba(127, 29, 29, 0.5), rgba(153, 27, 27, 0.5)); border-color: rgba(239, 68, 68, 0.3);">
+                                    <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">👥</div>
+                                    <div style="font-size: 0.75rem; color: #fecaca;">Ordu</div>
+                                    <div style="font-size: 1.125rem; font-weight: bold;">${gameState.resources.army.toLocaleString()}</div>
+                                </div>
+                                <div class="resource-card" style="background: linear-gradient(135deg, rgba(30, 58, 138, 0.5), rgba(30, 64, 175, 0.5)); border-color: rgba(96, 165, 250, 0.3);">
+                                    <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">⚓</div>
+                                    <div style="font-size: 0.75rem; color: #bfdbfe;">Donanma</div>
+                                    <div style="font-size: 1.125rem; font-weight: bold;">${gameState.resources.navy}</div>
+                                </div>
+                                <div class="resource-card" style="background: linear-gradient(135deg, rgba(124, 45, 18, 0.5), rgba(154, 52, 18, 0.5)); border-color: rgba(251, 146, 60, 0.3);">
+                                    <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">🔥</div>
+                                    <div style="font-size: 0.75rem; color: #fed7aa;">Toplar</div>
+                                    <div style="font-size: 1.125rem; font-weight: bold;">${gameState.resources.cannons}</div>
+                                </div>
+                                <div class="resource-card" style="background: linear-gradient(135deg, rgba(20, 83, 45, 0.5), rgba(22, 101, 52, 0.5)); border-color: rgba(74, 222, 128, 0.3);">
+                                    <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">🛡️</div>
+                                    <div style="font-size: 0.75rem; color: #bbf7d0;">Moral</div>
+                                    <div style="font-size: 1.125rem; font-weight: bold;">${gameState.resources.morale}%</div>
+                                </div>
+                                <div class="resource-card" style="background: linear-gradient(135deg, rgba(133, 77, 14, 0.5), rgba(161, 98, 7, 0.5)); border-color: rgba(250, 204, 21, 0.3);">
+                                    <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">⭐</div>
+                                    <div style="font-size: 0.75rem; color: #fef08a;">Altın</div>
+                                    <div style="font-size: 1.125rem; font-weight: bold;">${gameState.resources.gold}</div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="text-center">
+                                    <div style="font-size: 5rem; margin-bottom: 1.5rem;" class="animate-pulse">${currentPhase.title.includes('TOP') ? '🔥' : currentPhase.title.includes('HALİÇ') ? '⚓' : currentPhase.title.includes('DİPLOMASİ') ? '📖' : '⚔️'}</div>
+                                    
+                                    <h2 style="font-size: 2.5rem; font-weight: bold; color: #fcd34d; margin-bottom: 1rem;">
+                                        ${currentPhase.title}
+                                    </h2>
+                                    
+                                    <p style="font-size: 1.25rem; color: #fef3c7; margin-bottom: 2rem;">
+                                        ${currentPhase.description}
+                                    </p>
+                                </div>
+
+                                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                    ${currentPhase.choices.map((choice, idx) => `
+                                        <button class="btn btn-choice" onclick="makeDecision('${choice.key}', ${JSON.stringify(choice.effects).replace(/"/g, '&quot;')})">
+                                            <div style="font-size: 1.25rem; font-weight: 600; color: #fef3c7; margin-bottom: 0.75rem;">
+                                                ${choice.text}
+                                            </div>
+                                            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.875rem;">
+                                                ${choice.effects.army ? `<span style="color: ${choice.effects.army > 0 ? '#86efac' : '#fca5a5'}; font-weight: 500;">Ordu: ${choice.effects.army > 0 ? '+' : ''}${choice.effects.army}</span>` : ''}
+                                                ${choice.effects.navy ? `<span style="color: #93c5fd; font-weight: 500;">Donanma: +${choice.effects.navy}</span>` : ''}
+                                                ${choice.effects.cannons ? `<span style="color: #fdba74; font-weight: 500;">Top: +${choice.effects.cannons}</span>` : ''}
+                                                ${choice.effects.morale ? `<span style="color: ${choice.effects.morale > 0 ? '#86efac' : '#fca5a5'}; font-weight: 500;">Moral: ${choice.effects.morale > 0 ? '+' : ''}${choice.effects.morale}%</span>` : ''}
+                                                ${choice.effects.gold ? `<span style="color: #fde047; font-weight: 500;">Altın: ${choice.effects.gold}</span>` : ''}
+                                            </div>
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            ${gameState.decisions.length > 0 ? `
+                                <div style="margin-top: 1.5rem; background: rgba(0,0,0,0.3); backdrop-filter: blur(10px); border-radius: 0.5rem; padding: 1rem; border: 1px solid rgba(202, 138, 4, 0.3);">
+                                    <h3 style="font-size: 1.125rem; font-weight: bold; color: #fcd34d; margin-bottom: 0.5rem;">📜 Aldığın Kararlar:</h3>
+                                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                        ${gameState.decisions.map(dec => `
+                                            <span class="decision-tag">${dec}</span>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            else if (gameState.screen === 'battle') {
+                app.innerHTML = `
+                    <div class="screen bg-battle">
+                        <div id="particles"></div>
+                        <div class="container">
+                            <div class="text-center" style="margin-bottom: 3rem;">
+                                <div style="font-size: 6rem; margin-bottom: 1rem;" class="animate-bounce">⚔️</div>
+                                <h1 style="font-size: 3.5rem; font-weight: bold; color: #fcd34d; margin-bottom: 1rem;" class="animate-pulse">⚔️ SALDIRI BAŞLADI! ⚔️</h1>
+                                <p style="font-size: 1.5rem; color: #fde68a;">29 Mayıs 1453 - Tarihi An...</p>
+                            </div>
+
+                            <div class="card">
+                                <div style="margin-bottom: 2rem;">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem; color: #fef08a; font-weight: bold; font-size: 1.25rem;">
+                                        <span>Saldırı İlerlemesi</span>
+                                        <span id="battlePercent">0%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="progressFill" style="width: 0%">
+                                            <div class="progress-shine"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-2" style="margin-bottom: 1.5rem; gap: 1rem;">
+                                    <div style="background: linear-gradient(135deg, rgba(153, 27, 27, 0.4), rgba(127, 29, 29, 0.4)); padding: 1.5rem; border-radius: 0.5rem; border: 2px solid rgba(239, 68, 68, 0.5);">
+                                        <div style="font-size: 3rem; margin-bottom: 0.75rem; text-align: center;">🔥</div>
+                                        <h3 style="font-size: 1.25rem; font-weight: bold; text-align: center; color: #fecaca; margin-bottom: 0.5rem;">Toplar Ateş Ediyor!</h3>
+                                        <p style="text-align: center; color: #fef2f2;">Surlar sarsılıyor... 💥</p>
+                                    </div>
+                                    <div style="background: linear-gradient(135deg, rgba(30, 64, 175, 0.4), rgba(29, 78, 216, 0.4)); padding: 1.5rem; border-radius: 0.5rem; border: 2px solid rgba(96, 165, 250, 0.5);">
+                                        <div style="font-size: 3rem; margin-bottom: 0.75rem; text-align: center;">⚓</div>
+                                        <h3 style="font-size: 1.25rem; font-weight: bold; text-align: center; color: #bfdbfe; margin-bottom: 0.5rem;">Donanma Hücum Ediyor!</h3>
+                                        <p style="text-align: center; color: #dbeafe;">Haliç'te şiddetli çatışma! ⚓</p>
+                                    </div>
+                                </div>
+
+                                <div style="background: linear-gradient(to right, rgba(133, 77, 14, 0.4), rgba(146, 64, 14, 0.4)); padding: 1.5rem; border-radius: 0.5rem; border: 2px solid rgba(202, 138, 4, 0.5);">
+                                    <div id="battleText" style="text-align: center; font-size: 1.25rem; color: #fef3c7; line-height: 1.75;">
+                                        🎺 Mehter takımı çalıyor! Askerler hücuma geçiyor!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            else if (gameState.screen === 'victory') {
+                const score = calculateVictoryScore();
+                const isGreatVictory = score >= 80;
+                
+                app.innerHTML = `
+                    <div class="screen bg-victory">
+                        <div id="particles"></div>
+                        <div class="container">
+                            <div class="text-center animate-fade-in" style="margin-bottom: 3rem;">
+                                <div style="font-size: 8rem; margin-bottom: 1.5rem;" class="animate-bounce">👑</div>
+                                <h1 style="font-size: 4.5rem; font-weight: bold; color: #fef08a; margin-bottom: 1rem; text-shadow: 0 10px 20px rgba(0,0,0,0.3);" class="animate-pulse">
+                                    🎉 ZAFER! 🎉
+                                </h1>
+                                <h2 style="font-size: 2.5rem; color: #fde68a; margin-bottom: 1rem;">İstanbul Fethedildi!</h2>
+                                <p style="font-size: 2rem; color: #fcd34d; font-weight: bold;">29 Mayıs 1453</p>
+                            </div>
+
+                            <div class="card" style="margin-bottom: 2rem;">
+                                <div class="text-center" style="margin-bottom: 2rem;">
+                                    <div style="font-size: 3.75rem; font-weight: bold; color: #fcd34d; margin-bottom: 0.5rem;">${score}/100</div>
+                                    <div style="font-size: 1.5rem; color: #fde68a;">
+                                        ${isGreatVictory ? '🌟 Muhteşem Zafer! 🌟' : '✨ Başarılı Fetih! ✨'}
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-2" style="gap: 1.5rem; margin-bottom: 2rem;">
+                                    <div style="background: rgba(0,0,0,0.3); border-radius: 0.5rem; padding: 1.5rem; border: 1px solid rgba(202, 138, 4, 0.4);">
+                                        <h3 style="font-size: 1.5rem; font-weight: bold; color: #fcd34d; margin-bottom: 1rem;">
+                                            🛡️ Savaş İstatistikleri
+                                        </h3>
+                                        <div style="display: flex; flex-direction: column; gap: 0.75rem; color: #fef3c7;">
+                                            <div style="display: flex; justify-content: space-between;">
+                                                <span>🎖️ Toplam Asker:</span>
+                                                <span style="font-weight: bold; color: #86efac;">${gameState.resources.army.toLocaleString()}</span>
+                                            </div>
+                                            <div style="display: flex; justify-content: space-between;">
+                                                <span>⚓ Donanma:</span>
+                                                <span style="font-weight: bold; color: #93c5fd;">${gameState.resources.navy}</span>
+                                            </div>
+                                            <div style="display: flex; justify-content: space-between;">
+                                                <span>💥 Toplar:</span>
+                                                <span style="font-weight: bold; color: #fdba74;">${gameState.resources.cannons}</span>
+                                            </div>
+                                            <div style="display: flex; justify-content: space-between;">
+                                                <span>💪 Moral:</span>
+                                                <span style="font-weight: bold; color: #fde047;">${gameState.resources.morale}%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div style="background: rgba(0,0,0,0.3); border-radius: 0.5rem; padding: 1.5rem; border: 1px solid rgba(202, 138, 4, 0.4);">
+                                        <h3 style="font-size: 1.5rem; font-weight: bold; color: #fcd34d; margin-bottom: 1rem;">
+                                            ⭐ Stratejik Kararlar
+                                        </h3>
+                                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                            ${gameState.decisions.map(dec => `
+                                                <div style="background: rgba(202, 138, 4, 0.2); border-radius: 0.25rem; padding: 0.75rem 0.5rem; color: #fef3c7; border: 1px solid rgba(202, 138, 4, 0.3);">
+                                                    ✓ ${dec}
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div style="background: linear-gradient(135deg, rgba(127, 29, 29, 0.5), rgba(146, 64, 14, 0.5)); border-radius: 0.5rem; padding: 2rem; border: 2px solid rgba(234, 179, 8, 0.5); margin-bottom: 1.5rem;">
+                                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
+                                        <div style="font-size: 2.5rem;">📖</div>
+                                        <h3 style="font-size: 1.875rem; font-weight: bold; color: #fcd34d; margin: 0;">
+                                            Cihan Devletine Giden Yol
+                                        </h3>
+                                    </div>
+                                    
+                                    <div style="color: #fef3c7; font-size: 1.125rem; line-height: 1.75;">
+                                        <p style="font-size: 1.25rem; font-weight: 600; color: #fef08a; margin-bottom: 1rem;">
+                                            🏰 Bu zafer Osmanlı'yı nasıl Cihan Devleti yaptı?
+                                        </p>
+                                        
+                                        <div style="background: rgba(0,0,0,0.2); border-radius: 0.5rem; padding: 1.5rem; border: 1px solid rgba(202, 138, 4, 0.3); display: flex; flex-direction: column; gap: 1rem;">
+                                            <div>
+                                                <h4 style="font-size: 1.25rem; font-weight: bold; color: #fcd34d; margin-bottom: 0.5rem;">1. Stratejik Konum 🗺️</h4>
+                                                <p>İstanbul, Avrupa ve Asya'yı birleştiren stratejik noktadır. Bu fetihle Osmanlı, üç kıtaya hükmedebilecek merkezi konuma sahip oldu.</p>
+                                            </div>
+                                            
+                                            <div>
+                                                <h4 style="font-size: 1.25rem; font-weight: bold; color: #fcd34d; margin-bottom: 0.5rem;">2. İmparatorluk Prestiji 👑</h4>
+                                                <p>1000 yıllık Bizans İmparatorluğu'nun başkentini fethetmek, Osmanlı'ya dünya çapında prestij kazandırdı.</p>
+                                            </div>
+                                            
+                                            <div>
+                                                <h4 style="font-size: 1.25rem; font-weight: bold; color: #fcd34d; margin-bottom: 0.5rem;">3. Ekonomik Güç 💰</h4>
+                                                <p>İstanbul, İpek Yolu ve baharat ticaretinin merkezi oldu. Devlet hazinesi güçlendi.</p>
+                                            </div>
+                                            
+                                            <div style="background: rgba(133, 77, 14, 0.3); border-radius: 0.5rem; padding: 1rem; border: 2px solid rgba(234, 179, 8, 0.5); margin-top: 1rem;">
+                                                <p style="font-size: 1.25rem; font-weight: bold; color: #fef08a; text-align: center; margin: 0;">
+                                                    ⚡ İstanbul'un fethi, Osmanlı'yı küresel imparatorluğa dönüştürdü ve 600 yıl ayakta kaldı!
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-primary" onclick="restartGame()" style="font-size: 1.5rem;">
+                                    🔄 Yeniden Oyna
+                                </button>
+
+                                <div style="margin-top: 2rem; background: rgba(30, 58, 138, 0.3); border-radius: 0.5rem; padding: 1.5rem; border: 1px solid rgba(96, 165, 250, 0.4);">
+                                    <h4 style="font-size: 1.25rem; font-weight: bold; color: #93c5fd; margin-bottom: 0.75rem;">
+                                        📚 Öğretmen Notu
+                                    </h4>
+                                    <p style="color: #dbeafe; line-height: 1.75; margin: 0;">
+                                        Bu oyun TAR.10.3.1 kazanımı için hazırlanmıştır. İstanbul'un Fethi, Osmanlı'nın cihan devleti olma sürecindeki en önemli dönüm noktasıdır.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                createVictoryParticles();
+            }
+        }
+
+        function startGame() {
+            gameState.screen = 'game';
+            render();
+        }
+
+        function makeDecision(key, effects) {
+            gameState.lastDecision = { choice: key, effects: effects };
+            gameState.showDecisionEffect = true;
+            render();
+            
+            setTimeout(() => {
+                gameState.resources.army += effects.army || 0;
+                gameState.resources.navy += effects.navy || 0;
+                gameState.resources.cannons += effects.cannons || 0;
+                gameState.resources.morale = Math.min(100, gameState.resources.morale + (effects.morale || 0));
+                gameState.resources.gold += effects.gold || 0;
+                gameState.decisions.push(key);
+                gameState.showDecisionEffect = false;
+                gameState.phase++;
+                render();
+            }, 6000);
+        }
+
+        function startBattle() {
+            const interval = setInterval(() => {
+                gameState.battleProgress += 0.5;
+                document.getElementById('progressFill').style.width = gameState.battleProgress + '%';
+                document.getElementById('battlePercent').textContent = Math.round(gameState.battleProgress) + '%';
+                
+                const battleText = document.getElementById('battleText');
+                if (gameState.battleProgress < 30) {
+                    battleText.textContent = '🎺 Mehter takımı çalıyor! Askerler hücuma geçiyor!';
+                } else if (gameState.battleProgress < 60) {
+                    battleText.textContent = '⚔️ Yeniçeriler surlara tırmanıyor! Şiddetli çatışma!';
+                } else if (gameState.battleProgress < 90) {
+                    battleText.textContent = '🏰 Surlar aşılıyor! Osmanlı bayrakları dalgalanıyor!';
+                } else {
+                    battleText.textContent = '👑 Zafer yakın! İstanbul Osmanlı\'nın oluyor!';
+                }
+                
+                if (gameState.battleProgress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        gameState.screen = 'victory';
+                        render();
+                    }, 1000);
+                }
+            }, 100);
+            
+            createBattleParticles();
+        }
+
+        function createBattleParticles() {
+            const particlesDiv = document.getElementById('particles');
+            setInterval(() => {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+                particle.textContent = Math.random() > 0.5 ? '🔥' : '⭐';
+                particlesDiv.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 4000);
+            }, 200);
+        }
+
+        function createVictoryParticles() {
+            const particlesDiv = document.getElementById('particles');
+            setInterval(() => {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.fontSize = (Math.random() * 3 + 1.5) + 'rem';
+                particle.style.animation = 'floatVictory 5s ease-in-out infinite';
+                particle.textContent = Math.random() > 0.5 ? '⭐' : '🎆';
+                particlesDiv.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 5000);
+            }, 200);
+        }
+
+        function calculateVictoryScore() {
+            let score = 0;
+            
+            // Top gücü
+            if (gameState.resources.cannons >= 90) score += 20;
+            else if (gameState.resources.cannons >= 70) score += 15;
+            else if (gameState.resources.cannons >= 50) score += 10;
+            else score += 5;
+            
+            // Ordu gücü
+            if (gameState.resources.army >= 85000) score += 15;
+            else if (gameState.resources.army >= 80000) score += 10;
+            else if (gameState.resources.army >= 75000) score += 5;
+            
+            // Donanma
+            if (gameState.resources.navy >= 200) score += 15;
+            else if (gameState.resources.navy >= 150) score += 10;
+            else if (gameState.resources.navy >= 120) score += 5;
+            
+            // Moral
+            if (gameState.resources.morale >= 100) score += 15;
+            else if (gameState.resources.morale >= 80) score += 10;
+            else if (gameState.resources.morale >= 60) score += 5;
+            
+            // Özel başarılar
+            if (gameState.decisions.includes('Urban') || gameState.decisions.includes('Urban ve Osmanlı')) score += 10;
+            if (gameState.decisions.includes('Karadan Gemi')) score += 15;
+            if (gameState.decisions.includes('Diplomasi') || gameState.decisions.includes('Altın')) score += 10;
+            if (gameState.decisions.includes('Mehter')) score += 5;
+            
+            return Math.min(100, score);
+        }
+
+        function restartGame() {
+            gameState.screen = 'cinematic';
+            gameState.phase = 0;
+            gameState.resources = {
+                army: 80000,
+                navy: 120,
+                cannons: 0,
+                morale: 100,
+                gold: 1000
+            };
+            gameState.decisions = [];
+            gameState.battleProgress = 0;
+            gameState.showDecisionEffect = false;
+            gameState.lastDecision = null;
+            render();
+        }
+
+        render();
+    </script>
+</body>
+</html>
